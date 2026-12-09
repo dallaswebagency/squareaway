@@ -93,7 +93,7 @@ p{margin:0}
 .hs-arrows button:hover,.hs-arrows button:focus-visible{background:var(--signal);border-color:var(--signal);color:var(--ink)}
 .hs-arrows svg{width:18px;height:18px}
 @media (max-width:600px){.hs-arrows{display:none}}
-.hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(7,9,13,.55) 0%,rgba(7,9,13,.25) 35%,rgba(7,9,13,.88) 100%),linear-gradient(90deg,rgba(7,9,13,.75),rgba(7,9,13,0) 70%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(7,9,13,.55) 0%,rgba(7,9,13,.25) 35%,rgba(7,9,13,.88) 100%),linear-gradient(90deg,rgba(7,9,13,.88) 0%,rgba(7,9,13,.55) 45%,rgba(7,9,13,.1) 80%)}
 .hero-in{position:relative;z-index:2;width:100%;padding-top:160px;padding-bottom:56px}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:56px;align-items:end}
 .hero h1{font-size:clamp(38px,4.8vw,68px);line-height:1;font-variation-settings:"wdth" 112;letter-spacing:-.03em}
@@ -104,8 +104,8 @@ p{margin:0}
 .hero-actions{display:flex;flex-wrap:wrap;gap:16px;margin-top:38px}
 .tracker{background:rgba(10,13,19,.62);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(16px);padding:26px 26px 22px}
 .tracker-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:18px}
-.tracker-top b{font-size:17px;font-variation-settings:"wdth" 112}
-.tracker-top span{font-size:13.5px;color:rgba(255,255,255,.65)}
+.tracker-top b{white-space:nowrap;font-size:17px;font-variation-settings:"wdth" 112}
+.tracker-top span{text-align:right;font-size:13.5px;color:rgba(255,255,255,.65)}
 .route-line{position:relative;height:4px;background:rgba(255,255,255,.15);margin:6px 0 22px}
 .route-fill{position:absolute;inset:0 auto 0 0;width:0;background:var(--signal);transition:width .9s var(--ease)}
 .route-dot{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;background:var(--signal);border-radius:50%;box-shadow:0 0 0 6px rgba(255,90,0,.25);left:0;transition:left .9s var(--ease)}
