@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Square Away | Your business in the UK, squared away</title>
+<meta name="description" content="Square Away helps manufacturers establish their business in the UK and keeps production on track in China: after-sales care, account management, sourcing and quality assurance.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#000000;
+  --paper:#ffffff;
+  --fog:#f1f2f4;
+  --steel:#5e636e;
+  --line:#d9dce1;
+  --signal:#ff5a00;
+  --signal-ink:#c94400;
+  --wrap:1280px;
+  --gut:clamp(20px,4vw,48px);
+  --font:"Archivo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:18px;line-height:1.6;font-variation-settings:"wdth" 100;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{margin:0;font-weight:800;font-variation-settings:"wdth" 118;letter-spacing:-.02em;line-height:1}
+p{margin:0}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+:focus-visible{outline:3px solid var(--signal);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--paper);padding:12px 18px;z-index:50}
+.skip:focus{left:12px;top:12px}
+
+/* buttons and links */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;font-size:16px;font-weight:700;font-variation-settings:"wdth" 110;text-decoration:none;border:2px solid var(--ink);transition:background-color .2s,color .2s,border-color .2s}
+.btn-signal{background:var(--signal);border-color:var(--signal);color:var(--ink)}
+.btn-signal:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.btn-line{background:transparent;color:var(--ink)}
+.btn-line:hover{background:var(--ink);color:var(--paper)}
+.link{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.link:hover{text-decoration-color:var(--signal)}
+
+/* header */
+.site-head{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.head-in{display:flex;align-items:center;justify-content:space-between;gap:24px;height:78px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;font-variation-settings:"wdth" 118;font-size:19px;letter-spacing:-.01em}
+.brand svg{width:40px;height:40px}
+.nav{display:flex;gap:28px;font-size:15.5px;font-weight:600}
+.nav a{text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+.nav a:hover{border-bottom-color:var(--ink)}
+.head-cta{min-height:46px;padding:0 20px;font-size:15px}
+@media (max-width:1080px){.nav{display:none}}
+
+/* hero */
+.hero{padding:clamp(48px,7vw,96px) 0 clamp(64px,8vw,120px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(40px,6vw,96px);align-items:center}
+.hero h1{font-size:clamp(46px,6.6vw,100px);line-height:.94;font-variation-settings:"wdth" 125;letter-spacing:-.035em}
+.hero-sub{margin-top:32px;max-width:34em;font-size:clamp(18px,1.5vw,21px);line-height:1.55;color:var(--steel)}
+.hero-sub strong{color:var(--ink);font-weight:700}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:20px 28px;margin-top:40px}
+.squares{position:relative;aspect-ratio:1/1;width:100%;max-width:560px;justify-self:end}
+.sq{position:absolute;margin:0}
+.sq img{width:100%;height:100%;object-fit:cover;aspect-ratio:1/1}
+.sq figcaption{position:absolute;left:0;bottom:0;background:var(--paper);padding:10px 14px 9px;font-size:14px;font-weight:700;line-height:1.2}
+.sq figcaption span{display:block;font-weight:500;color:var(--steel)}
+.sq-uk{left:0;top:0;width:66%;z-index:2}
+.sq-cn{right:0;bottom:0;width:62%;z-index:1}
+.sq-cn figcaption{left:auto;right:0;text-align:right}
+.sq-frame{position:absolute;border:2px solid var(--ink);pointer-events:none}
+.sq-frame-a{left:8%;top:8%;width:66%;height:66%;z-index:3}
+.sq-frame-b{right:-4%;bottom:-4%;width:62%;height:62%;border-color:var(--signal);z-index:0}
+@media (prefers-reduced-motion:no-preference){
+  .sq-uk{animation:slideA .9s cubic-bezier(.2,.7,.1,1) .15s both}
+  .sq-cn{animation:slideB .9s cubic-bezier(.2,.7,.1,1) .3s both}
+  .sq-frame{animation:frameIn .6s ease 1s both}
+  @keyframes slideA{from{transform:translate(-14%,-10%);opacity:0}to{transform:none;opacity:1}}
+  @keyframes slideB{from{transform:translate(14%,10%);opacity:0}to{transform:none;opacity:1}}
+  @keyframes frameIn{from{opacity:0}to{opacity:1}}
+}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}.squares{justify-self:start;max-width:520px}}
+
+/* ledger: what we handle on each side */
+.ledger{background:var(--fog);padding:clamp(72px,9vw,128px) 0}
+.ledger-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:end;margin-bottom:56px}
+.ledger h2{font-size:clamp(34px,4.2vw,58px)}
+.ledger-head p{color:var(--steel);max-width:32em}
+.ledger-cols{display:grid;grid-template-columns:1fr 1fr;gap:0;border:2px solid var(--ink);background:var(--paper)}
+.side{padding:clamp(28px,4vw,52px)}
+.side+.side{border-left:2px solid var(--ink)}
+.side h3{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:clamp(26px,2.6vw,36px);padding-bottom:20px;border-bottom:2px solid var(--ink);margin-bottom:8px}
+.side h3 small{font-size:15px;font-weight:600;font-variation-settings:"wdth" 100;letter-spacing:0;color:var(--steel)}
+.checks{list-style:none;margin:0;padding:0}
+.checks li{display:grid;grid-template-columns:28px 1fr;gap:16px;align-items:start;padding:16px 0;border-bottom:1px solid var(--line)}
+.checks li:last-child{border-bottom:0}
+.checks li::before{content:"";width:22px;height:22px;margin-top:3px;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M5.5 11.5l3.6 3.6 7.4-8' fill='none' stroke='%23fff' stroke-width='2.4'/%3E%3C/svg%3E") center/100% no-repeat}
+.checks b{display:block;font-weight:700}
+.checks span{display:block;font-size:16px;color:var(--steel);line-height:1.5;margin-top:2px}
+@media (max-width:860px){.ledger-head,.ledger-cols{grid-template-columns:1fr}.side+.side{border-left:0;border-top:2px solid var(--ink)}}
+
+/* services: square tiles */
+.services{padding:clamp(72px,9vw,128px) 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap;margin-bottom:48px}
+.sec-head h2{font-size:clamp(34px,4.2vw,58px);max-width:13em}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink);border-left:2px solid var(--ink)}
+.tile{position:relative;aspect-ratio:1/1;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);overflow:hidden;text-decoration:none;color:var(--ink);background:var(--paper);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(22px,2.6vw,36px)}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s ease;z-index:0}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.78));opacity:0;transition:opacity .35s ease;z-index:1}
+.tile>*:not(img){position:relative;z-index:2}
+.tile-where{font-size:14px;font-weight:700;color:var(--steel);transition:color .35s}
+.tile h3{font-size:clamp(22px,2.1vw,30px);line-height:1.08;margin-bottom:12px}
+.tile p{font-size:16px;line-height:1.5;color:var(--steel);max-width:22em;transition:color .35s}
+.tile-go{margin-top:18px;font-size:15px;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.tile:hover img,.tile:focus-visible img,.tile:hover::after,.tile:focus-visible::after{opacity:1}
+.tile:hover,.tile:focus-visible{color:var(--paper)}
+.tile:hover p,.tile:focus-visible p,.tile:hover .tile-where,.tile:focus-visible .tile-where{color:rgba(255,255,255,.85)}
+.tile:focus-visible{outline-offset:-5px}
+@media (max-width:980px){.tiles{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.tiles{grid-template-columns:1fr}.tile{aspect-ratio:auto;min-height:220px}}
+@media (hover:none){.tile img{opacity:.0}}
+
+/* about */
+.about{padding:0 0 clamp(72px,9vw,128px)}
+.about-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(36px,6vw,96px);align-items:center}
+.about-photo{position:relative;margin:0}
+.about-photo img{aspect-ratio:1/1;object-fit:cover;width:100%}
+.about-photo::before{content:"";position:absolute;right:-18px;bottom:-18px;width:48%;height:48%;background:var(--signal);z-index:-1}
+.about h2{font-size:clamp(34px,4.2vw,58px);margin-bottom:28px}
+.about-text p{font-size:clamp(18px,1.4vw,20px);line-height:1.65;color:var(--steel);max-width:36em}
+.about-text p+p{margin-top:18px}
+.about-text p strong{color:var(--ink)}
+.about-facts{display:flex;flex-wrap:wrap;gap:12px;margin:32px 0 36px;padding:0;list-style:none}
+.about-facts li{border:2px solid var(--ink);padding:10px 16px;font-weight:700;font-size:15.5px}
+@media (max-width:860px){.about-grid{grid-template-columns:1fr}.about-photo{max-width:520px}}
+
+/* testimonials */
+.voices{background:var(--ink);color:var(--paper);padding:clamp(72px,9vw,128px) 0}
+.voices-grid{display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr);gap:clamp(32px,6vw,96px)}
+.voices h2{font-size:clamp(30px,3.2vw,44px);color:var(--paper)}
+.voices-nav{display:flex;align-items:center;gap:10px;margin-top:40px}
+.voices-nav button{width:56px;height:56px;border:2px solid var(--paper);background:transparent;color:var(--paper);font:inherit;font-size:22px;font-weight:700;cursor:pointer;display:grid;place-items:center}
+.voices-nav button:hover{background:var(--paper);color:var(--ink)}
+.voices-count{margin-left:12px;font-size:15px;color:rgba(255,255,255,.7);font-variant-numeric:tabular-nums}
+.quotes{position:relative;min-height:340px}
+.quote{margin:0}
+.quote[hidden]{display:none}
+.quote blockquote{margin:0;font-size:clamp(22px,2.3vw,32px);line-height:1.35;font-weight:500;font-variation-settings:"wdth" 104;letter-spacing:-.01em}
+.quote figcaption{margin-top:28px;display:flex;align-items:center;gap:14px;font-weight:700}
+.quote figcaption::before{content:"";width:14px;height:14px;background:var(--signal)}
+@media (prefers-reduced-motion:no-preference){.quote:not([hidden]){animation:qin .45s ease both}@keyframes qin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
+@media (max-width:860px){.voices-grid{grid-template-columns:1fr}.quotes{min-height:0}}
+
+/* pricing */
+.pricing{padding:clamp(72px,9vw,128px) 0}
+.pricing-box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:2px solid var(--ink)}
+.pricing-box>div{padding:clamp(28px,4.5vw,64px)}
+.pricing-box>div+div{border-left:2px solid var(--ink);background:var(--fog)}
+.pricing h2{font-size:clamp(30px,3.6vw,50px);margin-bottom:22px}
+.pricing p{color:var(--steel);max-width:30em}
+.pricing ol{margin:0 0 32px;padding:0;list-style:none;counter-reset:f}
+.pricing ol li{counter-increment:f;display:grid;grid-template-columns:44px 1fr;gap:12px;padding:18px 0;border-bottom:1px solid var(--line);font-weight:600}
+.pricing ol li::before{content:counter(f);display:grid;place-items:center;width:32px;height:32px;background:var(--ink);color:var(--paper);font-size:15px;font-weight:800}
+.pricing h3{font-size:20px;font-variation-settings:"wdth" 110;margin-bottom:12px}
+@media (max-width:860px){.pricing-box{grid-template-columns:1fr}.pricing-box>div+div{border-left:0;border-top:2px solid var(--ink)}}
+
+/* partners */
+.partners{padding:0 0 clamp(72px,9vw,120px)}
+.partners h2{font-size:22px;font-variation-settings:"wdth" 110;margin-bottom:24px}
+.logos{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.logos a,.logos span{display:grid;place-items:center;height:120px;padding:20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.logos img{max-height:54px;width:auto;object-fit:contain;filter:grayscale(1);opacity:.75;transition:filter .25s,opacity .25s}
+.logos a:hover img,.logos a:focus-visible img{filter:none;opacity:1}
+@media (max-width:980px){.logos{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:560px){.logos{grid-template-columns:repeat(2,1fr)}}
+
+/* contact */
+.contact{background:var(--ink);color:var(--paper);padding:clamp(72px,9vw,128px) 0 0}
+.contact-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(36px,6vw,96px);padding-bottom:clamp(64px,8vw,112px)}
+.contact h2{font-size:clamp(38px,5vw,72px);font-variation-settings:"wdth" 125;color:var(--paper);margin-bottom:24px}
+.contact-lead{color:rgba(255,255,255,.75);max-width:30em;margin-bottom:36px}
+.offices{display:grid;gap:2px;background:rgba(255,255,255,.25);border:2px solid rgba(255,255,255,.25)}
+.office{background:var(--ink);padding:28px 30px}
+.office h3{font-size:22px;font-variation-settings:"wdth" 110;color:var(--paper);margin-bottom:12px}
+.office p{color:rgba(255,255,255,.7);font-size:16px;line-height:1.55;margin-bottom:12px}
+.office a{display:block;color:var(--paper);font-weight:600;text-decoration:none;line-height:1.9}
+.office a:hover{text-decoration:underline;text-decoration-color:var(--signal);text-decoration-thickness:2px;text-underline-offset:5px}
+.foot{border-top:1px solid rgba(255,255,255,.2);padding:28px 0 36px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;font-size:14.5px;color:rgba(255,255,255,.6)}
+.foot img{height:56px;width:auto}
+@media (max-width:860px){.contact-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="https://squareaway.ltd/" aria-label="Square Away home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="24" height="24" fill="none" stroke="#000" stroke-width="2.5"/><rect x="14" y="14" width="24" height="24" fill="none" stroke="#000" stroke-width="2.5"/></svg>
+      Square Away
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="https://squareaway.ltd/about-us/">About Us</a>
+      <a href="https://squareaway.ltd/services/">Services</a>
+      <a href="https://squareaway.ltd/pricing/">Pricing</a>
+      <a href="https://squareaway.ltd/values/">Values</a>
+      <a href="https://squareaway.ltd/partners/">Partners</a>
+      <a href="https://squareaway.ltd/testimonials/">Testimonials</a>
+      <a href="https://squareaway.ltd/blog/">Blog</a>
+    </nav>
+    <a class="btn btn-signal head-cta" href="https://squareaway.ltd/contact/">Contact</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <h1 id="hero-title">Your UK business, squared away.</h1>
+        <p class="hero-sub"><strong>SA can help you establish your business in the UK.</strong> Founded by David and Richard, with over 50 years of combined experience, we look after your customers in the UK and your production in China.</p>
+        <div class="hero-actions">
+          <a class="btn btn-signal" href="https://squareaway.ltd/contact/">Get a free consultation</a>
+          <a class="link" href="#services">See our nine services</a>
+        </div>
+      </div>
+      <div class="squares" aria-label="Square Away works in the United Kingdom and in China">
+        <figure class="sq sq-uk">
+          <img src="https://squareaway.ltd/wp-content/uploads/2025/03/value.jpg" width="546" height="645" alt="Square Away meeting a client in the UK">
+          <figcaption>United Kingdom<span>Customer care</span></figcaption>
+        </figure>
+        <figure class="sq sq-cn">
+          <img src="https://squareaway.ltd/wp-content/uploads/2025/03/Offshore-Quality-Assurance-in-China.jpg" width="600" height="550" alt="Quality inspection at a factory in China">
+          <figcaption>Qingdao, China<span>Quality assurance</span></figcaption>
+        </figure>
+        <span class="sq-frame sq-frame-a" aria-hidden="true"></span>
+        <span class="sq-frame sq-frame-b" aria-hidden="true"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="ledger" aria-labelledby="ledger-title">
+    <div class="wrap">
+      <div class="ledger-head">
+        <h2 id="ledger-title">One team on both sides of the supply chain</h2>
+        <p>For manufacturers exporting into the UK, we act as an extension of your business here, and as your eyes on the factory floor in China.</p>
+      </div>
+      <div class="ledger-cols">
+        <div class="side">
+          <h3>In the UK <small>Your customers</small></h3>
+          <ul class="checks">
+            <li><div><b>Complete after-sales care</b><span>A robust customer care promise for your UK buyers.</span></div></li>
+            <li><div><b>Telephone support and field services</b><span>Help on the phone and on site when customers need it.</span></div></li>
+            <li><div><b>Warehousing and distribution</b><span>Your stock held and delivered in the UK.</span></div></li>
+            <li><div><b>UK resident brand ambassadors</b><span>Get ahead of your competitors with a team on the ground.</span></div></li>
+            <li><div><b>A UK-based account manager</b><span>Professional, dependable and culturally attuned support.</span></div></li>
+          </ul>
+        </div>
+        <div class="side">
+          <h3>In China <small>Your production</small></h3>
+          <ul class="checks">
+            <li><div><b>Sourcing and supplier checks</b><span>Product quality and supplier reliability you can count on.</span></div></li>
+            <li><div><b>Factory audits</b><span>Production that meets your exact specifications and quality standards.</span></div></li>
+            <li><div><b>Pre-shipment inspections</b><span>Product consistency and reduced supply chain risk.</span></div></li>
+            <li><div><b>Accreditation checks</b><span>Social, environmental and export accreditations verified.</span></div></li>
+            <li><div><b>On-site oversight</b><span>Real-time oversight and quick resolution of issues.</span></div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="services-title">Nine services, from factory to customer</h2>
+        <a class="link" href="https://squareaway.ltd/services/">View all services</a>
+      </div>
+      <div class="tiles">
+        <a class="tile" href="https://squareaway.ltd/china-quality-assurance-sourcing-solutions/"><img src="https://squareaway.ltd/wp-content/uploads/2025/03/Offshore-Quality-Assurance-in-China.jpg" alt="" loading="lazy"><span class="tile-where">China</span><div><h3>China Sourcing and Quality Assurance</h3><p>Product quality and supplier reliability.</p><span class="tile-go">Read more</span></div></a>
+        <a class="tile" href="https://squareaway.ltd/supply-chain-management/"><img src="https://squareaway.ltd/wp-content/uploads/2025/03/Supply-Chain-Management.jpg" alt="" loading="lazy"><span class="tile-where">China and UK</span><div><h3>Supply Chain Management</h3><p>Building resilient and efficient supply chains.</p><span class="tile-go">Read more</span></div></a>
+        <a class="tile" href="https://squareaway.ltd/logistics-importing/"><img src="https://squareaway.ltd/wp-content/uploads/2025/03/Logistics-Importing.jpg" alt="" loading="lazy"><span class="tile-where">Across borders</span><div><h3>Logistics and Importing</h3><p>Streamlining the movement of goods across borders.</p><span class="tile-go">Read more</span></div></a>
+        <a class="tile" href="https://squareaway.ltd/account-management/"><img src="https://squareaway.ltd/wp-content/uploads/2025/03/acount-management.jpg" alt="" loading="lazy"><span class="tile-where">UK</span><div><h3>Account Management</h3><p>In-country account management for Chinese businesses entering the UK.</p><span class="tile-go">Read more</span></div></a>
+        <a class="tile" href="https://squareaway.ltd/negotiations/"><img src="https://squareaway.ltd/wp-content/uploads/2025/03/Negotiations.jpg" alt="" loading="lazy"><span class="tile-where">China and UK</span><div><h3>Negotiations</h3><p>Securing the best terms for your business.</p><span class="tile-go">Read more</span></div></a>
+        <a class="tile" href="https://squareaway.ltd/project-management/"><img src="https://squareaway.ltd/wp-content/uploads/2025/03/Project-Management.jpg" alt="" loading="lazy"><span class="tile-where">China and UK</span><div><h3>Project Management</h3><p>Seamlessly executing projects from start to finish.</p><span class="tile-go">Read more</span></div></a>
+        <a class="tile" href="https://squareaway.ltd/financial-controlling/"><img src="https://squareaway.ltd/wp-content/uploads/2025/03/Financial-Controlling.jpg" alt="" loading="lazy"><span class="tile-where">UK</span><div><h3>Financial Controlling</h3><p>Take control of your financial performance with expert guidance.</p><span class="tile-go">Read more</span></div></a>
+        <a class="tile" href="https://squareaway.ltd/iso9001-deployment/"><img src="https://squareaway.ltd/wp-content/uploads/2025/03/ISO9001-Deployment.jpg" alt="" loading="lazy"><span class="tile-where">Quality</span><div><h3>ISO9001 Deployment</h3><p>Achieving quality excellence through ISO9001 certification.</p><span class="tile-go">Read more</span></div></a>
+        <a class="tile" href="https://squareaway.ltd/change-management/"><img src="https://squareaway.ltd/wp-content/uploads/2025/03/Change-Management.jpg" alt="" loading="lazy"><span class="tile-where">Your organisation</span><div><h3>Change Management</h3><p>Guiding your organisation through successful transitions.</p><span class="tile-go">Read more</span></div></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" aria-labelledby="about-title">
+    <div class="wrap about-grid">
+      <figure class="about-photo">
+        <img src="https://squareaway.ltd/wp-content/uploads/2025/03/about-us-2.jpg" width="600" height="600" alt="A Square Away consultant presenting to a client" loading="lazy">
+      </figure>
+      <div class="about-text">
+        <h2 id="about-title">Formed by David and Richard in 2024</h2>
+        <p>With over 50 years of combined experience delivering excellence, <strong>Richard and David saw an opportunity to establish SA</strong>, offering select professional services that help clients accelerate their schedules and meet objectives.</p>
+        <p>We value the cultures and business practices of our clients, and build long-term relationships based on honesty, transparency and reliability.</p>
+        <ul class="about-facts" aria-label="Our values">
+          <li>Respect</li><li>Trust</li><li>Expertise</li><li>Quality</li>
+        </ul>
+        <a class="btn btn-line" href="https://squareaway.ltd/about-us/">Read more about us</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="voices" aria-labelledby="voices-title">
+    <div class="wrap voices-grid">
+      <div>
+        <h2 id="voices-title">What our clients say</h2>
+        <div class="voices-nav">
+          <button type="button" id="q-prev" aria-label="Previous testimonial">&lsaquo;</button>
+          <button type="button" id="q-next" aria-label="Next testimonial">&rsaquo;</button>
+          <span class="voices-count" id="q-count" aria-live="polite">1 of 4</span>
+        </div>
+      </div>
+      <div class="quotes">
+        <figure class="quote">
+          <blockquote>Square Away gave us the confidence we needed to launch production with a new factory in China. Their on-site presence provided real-time oversight and quick resolution of issues, giving us total confidence in the process.</blockquote>
+          <figcaption>Oliver</figcaption>
+        </figure>
+        <figure class="quote" hidden>
+          <blockquote>Expanding into the UK and Europe felt daunting, but David and Richard made it seamless. Having a UK-based account manager provided invaluable support. Professional, dependable, and culturally attuned.</blockquote>
+          <figcaption>Jeff</figcaption>
+        </figure>
+        <figure class="quote" hidden>
+          <blockquote>Their in-country factory audits and pre-shipment inspections ensured product consistency and reduced supply chain risks. Their attention to detail and local knowledge gave us complete confidence in our sourcing operations.</blockquote>
+          <figcaption>Alan</figcaption>
+        </figure>
+        <figure class="quote" hidden>
+          <blockquote>Working with David and Richard has been a game-changer for our business. Their strategic insights and direct approach have made a real difference. Highly professional, reliable, and results-driven.</blockquote>
+          <figcaption>Pearl</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="pricing" aria-labelledby="pricing-title">
+    <div class="wrap">
+      <div class="pricing-box">
+        <div>
+          <h2 id="pricing-title">Flexible pricing to fit your needs</h2>
+          <p>Every project is unique, so we do not have a fixed rate card. We work with you to define the scope of work and reach a fair, mutually agreeable rate that reflects the value we deliver. Transparent pricing with no hidden fees.</p>
+        </div>
+        <div>
+          <h3>We align our pricing to</h3>
+          <ol>
+            <li>The complexity and size of the project</li>
+            <li>The time and resources required</li>
+            <li>The specific deliverables and goals</li>
+          </ol>
+          <a class="btn btn-signal" href="https://squareaway.ltd/contact/">Discuss your project</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="partners" aria-labelledby="partners-title">
+    <div class="wrap">
+      <h2 id="partners-title">The partners we work with</h2>
+      <div class="logos">
+        <a href="https://espritdigital.com/" target="_blank" rel="noopener"><img src="https://squareaway.ltd/wp-content/uploads/2025/06/patners-logo1.png" alt="Esprit Digital" loading="lazy"></a>
+        <a href="https://www.dinav.net/en/products/" target="_blank" rel="noopener"><img src="https://squareaway.ltd/wp-content/uploads/2025/06/patners-logo2.png" alt="Dinav Solutions" loading="lazy"></a>
+        <a href="https://www.maine.co.uk" target="_blank" rel="noopener"><img src="https://squareaway.ltd/wp-content/uploads/2025/06/Maine-logo-20202-pdf.jpg" alt="Maine Storage Innovations" loading="lazy"></a>
+        <a href="https://www.telegence.io" target="_blank" rel="noopener"><img src="https://squareaway.ltd/wp-content/uploads/2025/06/logo_basic-scaled.png" alt="Telegence" loading="lazy"></a>
+        <span><img src="https://squareaway.ltd/wp-content/uploads/2025/06/ifs-logo.png" alt="International Freight Services" loading="lazy"></span>
+        <a href="https://riverstonemarketingsolutions.com/" target="_blank" rel="noopener"><img src="https://squareaway.ltd/wp-content/uploads/2026/12/River-Stone-Marketing-Solutions-logo-transparent.png" alt="River Stone Marketing Solutions" loading="lazy"></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div>
+        <h2 id="contact-title">Take your business to the next level</h2>
+        <p class="contact-lead">Whether it&rsquo;s quality assurance, project management, or financial planning, we&rsquo;re here to help. Talk to us in the UK or in China.</p>
+        <a class="btn btn-signal" href="https://squareaway.ltd/contact/">Get in touch</a>
+      </div>
+      <div class="offices">
+        <div class="office">
+          <h3>United Kingdom</h3>
+          <a href="mailto:richard@squareaway.ltd">richard@squareaway.ltd</a>
+          <a href="tel:+447538275533">+44 7538 275533</a>
+        </div>
+        <div class="office">
+          <h3>China office</h3>
+          <p>Bldg#2, Shouchuang Business Park, NO.6, Changcheng South Road, Chengyang District, Qingdao, Shandong Province, China</p>
+          <a href="mailto:jeff@retechina.com">jeff@retechina.com</a>
+          <a href="tel:+8618561706368">86-185-6170-6368</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot">
+      <img src="https://squareaway.ltd/wp-content/uploads/2025/03/footer-logo-white.png" alt="Square Away">
+      <span>Copyright &copy; 2025 Square Away. All rights reserved. Registration No. 16099647</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var qs=[].slice.call(document.querySelectorAll('.quote')),i=0,c=document.getElementById('q-count');
+  function show(n){qs[i].hidden=true;i=(n+qs.length)%qs.length;qs[i].hidden=false;c.textContent=(i+1)+' of '+qs.length;}
+  document.getElementById('q-prev').addEventListener('click',function(){show(i-1)});
+  document.getElementById('q-next').addEventListener('click',function(){show(i+1)});
+})();
+</script>
+</body>
+</html>
