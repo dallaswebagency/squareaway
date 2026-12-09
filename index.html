@@ -101,14 +101,6 @@ p{margin:0}
 @keyframes cue{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
 @media (max-width:980px){.hero-grid{grid-template-columns:1fr}.tracker{max-width:460px}.scroll-cue{display:none}}
 
-/* marquee */
-.marquee{background:var(--signal);color:var(--ink);overflow:hidden;border-block:2px solid var(--ink)}
-.marquee-track{display:flex;width:max-content;animation:slide 38s linear infinite}
-.marquee:hover .marquee-track{animation-play-state:paused}
-.marquee span{display:flex;align-items:center;gap:36px;padding:22px 18px 22px 18px;font-size:clamp(22px,2.4vw,34px);font-weight:800;font-variation-settings:"wdth" 120;white-space:nowrap;letter-spacing:-.02em}
-.marquee span::after{content:"";width:16px;height:16px;border:3px solid var(--ink)}
-@keyframes slide{to{transform:translateX(-50%)}}
-
 /* counters */
 .stats{padding:clamp(72px,8vw,112px) 0 0}
 .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink)}
@@ -248,6 +240,7 @@ p{margin:0}
 .partners h2{font-size:22px;font-variation-settings:"wdth" 110;margin-bottom:26px}
 .logo-belt{overflow:hidden;border-block:1px solid var(--line);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
 .logo-track{display:flex;width:max-content;animation:slide 30s linear infinite}
+@keyframes slide{to{transform:translateX(-50%)}}
 .logo-belt:hover .logo-track{animation-play-state:paused}
 .logo-track a,.logo-track span{display:grid;place-items:center;width:240px;height:130px;padding:24px 30px}
 .logo-track img{max-height:56px;width:auto;object-fit:contain;filter:grayscale(1);opacity:.7;transition:filter .3s,opacity .3s,transform .3s}
@@ -355,12 +348,6 @@ p{margin:0}
     <span class="scroll-cue" aria-hidden="true"></span>
   </section>
 
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span>China Sourcing and Quality Assurance</span><span>Supply Chain Management</span><span>Logistics and Importing</span><span>Account Management</span><span>Negotiations</span><span>Project Management</span><span>Financial Controlling</span><span>ISO9001 Deployment</span><span>Change Management</span>
-      <span>China Sourcing and Quality Assurance</span><span>Supply Chain Management</span><span>Logistics and Importing</span><span>Account Management</span><span>Negotiations</span><span>Project Management</span><span>Financial Controlling</span><span>ISO9001 Deployment</span><span>Change Management</span>
-    </div>
-  </div>
 
   <section class="stats" aria-label="Square Away in numbers">
     <div class="wrap">
