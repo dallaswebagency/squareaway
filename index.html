@@ -132,26 +132,44 @@ p{margin:0}
 .panel.on .panel-hint{opacity:0}
 @media (max-width:860px){.split-head{grid-template-columns:1fr}.panels{flex-direction:column;height:auto}.panel{min-height:460px}.panel.on{flex:1}.panel ul{grid-template-columns:1fr}}
 
-/* route timeline */
-.route{background:var(--night);color:#fff;padding:clamp(88px,10vw,150px) 0;position:relative;overflow:hidden}
-.route::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 10%,rgba(255,90,0,.18),transparent 45%);pointer-events:none}
-.route-grid{position:relative;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,7vw,120px)}
-.route-intro{position:sticky;top:130px;align-self:start}
-.route-intro .lede{color:rgba(255,255,255,.7);margin-top:24px}
-.timeline{position:relative;list-style:none;margin:0;padding:0 0 0 64px}
-.timeline::before{content:"";position:absolute;left:19px;top:8px;bottom:8px;width:2px;background:rgba(255,255,255,.15)}
-.tl-fill{position:absolute;left:19px;top:8px;width:2px;height:0;background:var(--signal)}
-.timeline li{position:relative;padding:0 0 64px}
-.timeline li:last-child{padding-bottom:0}
-.timeline li::before{content:attr(data-n);position:absolute;left:-64px;top:0;width:40px;height:40px;display:grid;place-items:center;background:var(--night);border:2px solid rgba(255,255,255,.3);font-weight:800;font-size:15px;transition:background .4s,border-color .4s,color .4s}
-.timeline li.lit::before{background:var(--signal);border-color:var(--signal);color:var(--ink)}
-.timeline .where{font-size:14px;font-weight:700;color:var(--signal)}
-.timeline h3{font-size:clamp(21px,1.8vw,26px);margin:8px 0 12px}
-.timeline p{color:rgba(255,255,255,.72);max-width:32em}
-.timeline figure{margin:22px 0 0;overflow:hidden;max-width:520px;aspect-ratio:16/9}
-.timeline figure img{width:100%;height:100%;object-fit:cover;transform:scale(1.15);transition:transform 1.2s var(--ease)}
-.timeline li.lit figure img{transform:scale(1)}
-@media (max-width:900px){.route-grid{grid-template-columns:1fr}.route-intro{position:static}}
+/* journey */
+.route{background:var(--night);color:#fff;padding:clamp(80px,9vw,130px) 0;position:relative;overflow:hidden}
+.route::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 0%,rgba(255,90,0,.16),transparent 45%);pointer-events:none}
+.route-head{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:56px}
+.route-head .lede{color:rgba(255,255,255,.7);max-width:30em;justify-self:end}
+.stops{position:relative;display:grid;grid-template-columns:repeat(4,1fr);margin:0 0 40px;padding:0;list-style:none}
+.stops::before{content:"";position:absolute;left:12.5%;right:12.5%;top:21px;height:2px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.28) 0 8px,transparent 8px 16px)}
+.stops-fill{position:absolute;left:12.5%;top:21px;height:2px;width:0;background:var(--signal);transition:width .8s var(--ease)}
+.stops-ship{position:absolute;top:21px;left:12.5%;width:12px;height:12px;margin:-5px 0 0 -6px;background:var(--signal);border-radius:50%;box-shadow:0 0 0 7px rgba(255,90,0,.22);transition:left .8s var(--ease)}
+.stop{position:relative;text-align:center}
+.stop button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:12px;width:100%}
+.stop .pin{position:relative;z-index:1;width:44px;height:44px;display:grid;place-items:center;background:var(--night);border:2px solid rgba(255,255,255,.3);font-weight:800;font-size:15px;transition:background .4s,border-color .4s,color .4s}
+.stop .lbl{font-size:13px;font-weight:700;color:rgba(255,255,255,.55);transition:color .4s}
+.stop .ttl{font-size:16px;font-weight:700;color:rgba(255,255,255,.75);transition:color .4s}
+.stop.done .pin{border-color:var(--signal);color:var(--signal)}
+.stop.on .pin{background:var(--signal);border-color:var(--signal);color:var(--ink)}
+.stop.on .lbl{color:var(--signal)}.stop.on .ttl{color:#fff}
+.stop button:focus-visible .pin{outline:2px solid #fff;outline-offset:4px}
+.stage{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);min-height:440px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}
+.stage-media{position:relative;overflow:hidden;min-height:320px}
+.stage-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .8s var(--ease),transform 1.6s var(--ease)}
+.stage-media img.on{opacity:1;transform:scale(1)}
+.stage-media .tag{position:absolute;left:24px;bottom:24px;z-index:2;background:var(--signal);color:var(--ink);font-weight:800;font-size:14px;padding:8px 14px}
+.stage-body{position:relative;display:flex;flex-direction:column;justify-content:center;padding:clamp(30px,4vw,56px)}
+.stage-copy{display:none}
+.stage-copy.on{display:block;animation:stageIn .6s var(--ease) both}
+@keyframes stageIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.stage-copy .step{font-size:14px;font-weight:700;color:var(--signal)}
+.stage-copy h3{font-size:clamp(24px,2.3vw,32px);margin:10px 0 16px}
+.stage-copy p{color:rgba(255,255,255,.75);margin:0}
+.stage-nav{display:flex;align-items:center;gap:16px;margin-top:36px}
+.stage-nav button{all:unset;cursor:pointer;width:46px;height:46px;display:grid;place-items:center;border:2px solid rgba(255,255,255,.3);transition:background .3s,border-color .3s}
+.stage-nav button:hover,.stage-nav button:focus-visible{background:var(--signal);border-color:var(--signal);color:var(--ink)}
+.stage-nav svg{width:20px;height:20px}
+.stage-bar{flex:1;height:2px;background:rgba(255,255,255,.15);overflow:hidden}
+.stage-bar i{display:block;height:100%;width:0;background:var(--signal)}
+@media (max-width:900px){.route-head{grid-template-columns:1fr}.route-head .lede{justify-self:start}.stage{grid-template-columns:1fr}.stop .ttl{display:none}}
+@media (max-width:560px){.stop .lbl{font-size:11px}}
 
 /* services bento */
 .services{padding:clamp(88px,10vw,150px) 0}
@@ -404,45 +422,32 @@ p{margin:0}
   </section>
 
   <section class="route" aria-labelledby="route-title">
-    <div class="wrap route-grid">
-      <div class="route-intro">
+    <div class="wrap">
+      <div class="route-head">
         <h2 class="h2 rv" id="route-title">From the factory floor to your UK customer</h2>
         <p class="lede rv rv-d1">One team covers the whole journey, so nothing gets lost between the factory, the port and your customer.</p>
       </div>
-      <ol class="timeline" id="timeline">
-        <span class="tl-fill" id="tl-fill" aria-hidden="true"></span>
-        <li data-n="1">
-          <span class="where">China</span>
-          <h3>Source and audit</h3>
-          <p>A thorough audit of the facility, so production meets your exact specifications and quality standards, with the factory's social, environmental and export accreditations verified.</p>
-          <figure><img src="https://images.unsplash.com/photo-1700727448686-b314cb5f9948?auto=format&fit=crop&w=1100&q=75" alt="Workers on a factory production line" loading="lazy"></figure>
-        </li>
-        <li data-n="2">
-          <span class="where">China</span>
-          <h3>Inspect before shipping</h3>
-          <p>Pre-shipment inspections ensure product consistency and reduce supply chain risks.</p>
-          <figure><img src="https://images.unsplash.com/photo-1700727448575-6f1680cd7d75?auto=format&fit=crop&w=1100&q=75" alt="Inspector with a clipboard checking goods" loading="lazy"></figure>
-        </li>
-        <li data-n="3">
-          <span class="where">In transit</span>
-          <h3>Import and distribute</h3>
-          <p>Logistics, importing, warehousing and distribution, streamlining the movement of goods across borders.</p>
-          <figure><img src="https://images.unsplash.com/photo-1673896493356-6684ede37a7d?auto=format&fit=crop&w=1100&q=75" alt="Container cranes at a busy port" loading="lazy"></figure>
-        </li>
-        <li data-n="4">
-          <span class="where">United Kingdom</span>
-          <h3>Care for your customers</h3>
-          <p>Telephone support, field services and a UK-based account manager acting as an extension of your business.</p>
-          <figure><img src="https://images.unsplash.com/photo-1766066014237-00645c74e9c6?auto=format&fit=crop&w=1100&q=75" alt="Support team working together in a modern office" loading="lazy"></figure>
-        </li>
-      </ol>
+      <div class="journey rv" id="journey">
+        <ol class="stops"><span class="stops-fill" id="stops-fill" aria-hidden="true"></span><span class="stops-ship" id="stops-ship" aria-hidden="true"></span><li class="stop"><button type="button" data-i="0" aria-label="Stage 1: Source and audit"><span class="pin">1</span><span class="lbl">China</span><span class="ttl">Source and audit</span></button></li><li class="stop"><button type="button" data-i="1" aria-label="Stage 2: Inspect before shipping"><span class="pin">2</span><span class="lbl">China</span><span class="ttl">Inspect before shipping</span></button></li><li class="stop"><button type="button" data-i="2" aria-label="Stage 3: Import and distribute"><span class="pin">3</span><span class="lbl">In transit</span><span class="ttl">Import and distribute</span></button></li><li class="stop"><button type="button" data-i="3" aria-label="Stage 4: Care for your customers"><span class="pin">4</span><span class="lbl">United Kingdom</span><span class="ttl">Care for your customers</span></button></li></ol>
+        <div class="stage">
+          <div class="stage-media"><img src="https://images.unsplash.com/photo-1700727448686-b314cb5f9948?auto=format&fit=crop&w=1300&q=75" alt="Workers on a factory production line" loading="lazy"><img src="https://images.unsplash.com/photo-1700727448575-6f1680cd7d75?auto=format&fit=crop&w=1300&q=75" alt="Inspector with a clipboard checking goods" loading="lazy"><img src="https://images.unsplash.com/photo-1673896493356-6684ede37a7d?auto=format&fit=crop&w=1300&q=75" alt="Container cranes at a busy port" loading="lazy"><img src="https://images.unsplash.com/photo-1766066014237-00645c74e9c6?auto=format&fit=crop&w=1300&q=75" alt="Support team working together in a modern office" loading="lazy"><span class="tag" id="stage-tag">China</span></div>
+          <div class="stage-body" aria-live="polite">
+            <div class="stage-copy"><span class="step">Stage 1 of 4, China</span><h3>Source and audit</h3><p>A thorough audit of the facility, so production meets your exact specifications and quality standards, with the factory's social, environmental and export accreditations verified.</p></div><div class="stage-copy"><span class="step">Stage 2 of 4, China</span><h3>Inspect before shipping</h3><p>Pre-shipment inspections ensure product consistency and reduce supply chain risks.</p></div><div class="stage-copy"><span class="step">Stage 3 of 4, In transit</span><h3>Import and distribute</h3><p>Logistics, importing, warehousing and distribution, streamlining the movement of goods across borders.</p></div><div class="stage-copy"><span class="step">Stage 4 of 4, United Kingdom</span><h3>Care for your customers</h3><p>Telephone support, field services and a UK-based account manager acting as an extension of your business.</p></div>
+            <div class="stage-nav">
+              <button type="button" id="stage-prev" aria-label="Previous stage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+              <button type="button" id="stage-next" aria-label="Next stage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+              <span class="stage-bar"><i id="stage-bar"></i></span>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="services" id="services" aria-labelledby="services-title">
     <div class="wrap">
       <div class="sec-head">
-        <h2 class="h2 rv" id="services-title">Nine services,<br>one team</h2>
+        <h2 class="h2 rv" id="services-title">What We Do</h2>
         <a class="btn btn-line rv rv-d1" href="https://squareaway.ltd/services/">View all services <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
       <div class="bento">
@@ -583,7 +588,7 @@ p{margin:0}
     head.classList.toggle('hide', y > 500 && y > lastY + 4);
     if (y < lastY - 4) head.classList.remove('hide');
     lastY = y;
-    parallax(); timeline();
+    parallax();
   }
 
   /* reveal on scroll */
@@ -628,14 +633,31 @@ p{margin:0}
     p.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openPanel(p); } });
   });
 
-  /* timeline draw */
-  var tl = document.getElementById('timeline'), tlFill = document.getElementById('tl-fill'), tlItems = tl.querySelectorAll('li');
-  function timeline(){
-    var r = tl.getBoundingClientRect(), mid = innerHeight * .6;
-    var p = Math.max(0, Math.min(1, (mid - r.top) / r.height));
-    tlFill.style.height = (p * (r.height - 16)) + 'px';
-    tlItems.forEach(function(li){ li.classList.toggle('lit', li.getBoundingClientRect().top < mid); });
-  }
+  /* journey */
+  (function(){
+    var root = document.getElementById('journey'), stops = root.querySelectorAll('.stop'), imgs = root.querySelectorAll('.stage-media img'), copies = root.querySelectorAll('.stage-copy');
+    var fill = document.getElementById('stops-fill'), ship = document.getElementById('stops-ship'), tag = document.getElementById('stage-tag'), bar = document.getElementById('stage-bar');
+    var labels = ['China','China','In transit','United Kingdom'], cur = 0, t0 = 0, dur = 6000, inView = false, paused = false;
+    function go(i){
+      cur = (i + 4) % 4;
+      stops.forEach(function(s, k){ s.classList.toggle('on', k === cur); s.classList.toggle('done', k < cur); });
+      imgs.forEach(function(m, k){ m.classList.toggle('on', k === cur); });
+      copies.forEach(function(c, k){ c.classList.toggle('on', k === cur); });
+      var pct = cur / 3 * 75; fill.style.width = pct + '%'; ship.style.left = (12.5 + pct) + '%';
+      tag.textContent = labels[cur]; t0 = performance.now();
+    }
+    stops.forEach(function(s, k){ s.querySelector('button').addEventListener('click', function(){ go(k); }); });
+    document.getElementById('stage-prev').addEventListener('click', function(){ go(cur - 1); });
+    document.getElementById('stage-next').addEventListener('click', function(){ go(cur + 1); });
+    root.addEventListener('mouseenter', function(){ paused = true; });
+    root.addEventListener('mouseleave', function(){ paused = false; t0 = performance.now() - (parseFloat(bar.style.width) || 0) / 100 * dur; });
+    new IntersectionObserver(function(e){ inView = e[0].isIntersecting; if (inView) t0 = performance.now(); }, {threshold:.35}).observe(root);
+    function tick(now){
+      if (inView && !paused && !reduce){ var p = (now - t0) / dur; if (p >= 1) go(cur + 1); else bar.style.width = (p * 100) + '%'; }
+      requestAnimationFrame(tick);
+    }
+    go(0); requestAnimationFrame(tick);
+  })();
 
   /* parallax */
   var paras = document.querySelectorAll('.para'), ctaBg = document.getElementById('cta-bg');
