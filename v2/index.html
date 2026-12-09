@@ -104,7 +104,7 @@ h1,h2,h3,h4{font-family:var(--display);margin:0;font-weight:700;letter-spacing:-
 .hero-meta{display:grid;grid-template-columns:repeat(3,auto);gap:34px;margin-top:56px;padding-top:26px;border-top:1px solid rgba(255,255,255,.15);justify-content:start}
 .hero-meta b{display:block;font-family:var(--display);font-size:34px;font-weight:700;letter-spacing:-.03em;line-height:1}
 .hero-meta span{font-size:14px;color:var(--mist)}
-.hero-cols{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:14px;height:100svh;min-height:640px;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent)}
+.hero-cols{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:76px;height:calc(100svh - 76px);min-height:600px;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent)}
 .col{display:flex;flex-direction:column;gap:14px;animation:up 38s linear infinite}
 .col.down{animation-name:down;animation-duration:44s}
 .hero-cols:hover .col{animation-play-state:paused}
@@ -135,7 +135,7 @@ h1,h2,h3,h4{font-family:var(--display);margin:0;font-weight:700;letter-spacing:-
 .num+.num{padding-left:24px;border-left:1px solid var(--line)}
 .num b{display:block;font-family:var(--display);font-size:clamp(40px,4.4vw,64px);font-weight:700;letter-spacing:-.04em;line-height:1;font-variation-settings:"wdth" 80}
 .num b sup{font-size:.45em;color:var(--rust);vertical-align:top;margin-left:2px}
-.num span{display:block;margin-top:10px;font-size:15px;color:var(--muted)}
+.num>span{display:block;margin-top:10px;font-size:15px;color:var(--muted)}
 @media (max-width:860px){.intro-grid{grid-template-columns:1fr}.nums{grid-template-columns:1fr 1fr}.num:nth-child(3){padding-left:0;border-left:0}.num{border-bottom:1px solid var(--line)}}
 
 /* two sides tabs */
@@ -213,7 +213,7 @@ h1,h2,h3,h4{font-family:var(--display);margin:0;font-weight:700;letter-spacing:-
 .found-img .yr span{font-family:var(--body);font-weight:600;font-size:14px}
 .found-img .exp{position:absolute;right:0;bottom:40px;width:56%;background:var(--navy);color:#fff;padding:26px 28px}
 .found-img .exp b{font-family:var(--display);font-size:48px;line-height:1;display:block;letter-spacing:-.03em}
-.found-img .exp span{font-size:15px;color:var(--mist)}
+.found-img .exp>span{font-size:15px;color:var(--mist)}
 .found .h2{margin:16px 0 22px}
 .names{display:flex;gap:30px;margin:30px 0 34px}
 .names div{border-left:3px solid var(--rust);padding-left:14px}
@@ -645,7 +645,7 @@ h1,h2,h3,h4{font-family:var(--display);margin:0;font-weight:700;letter-spacing:-
   /* preloader + hero entrance */
   var pre = $('#pre'), hero = $('#hero');
   function start(){ pre.classList.add('out'); setTimeout(function(){ hero.classList.add('go'); }, reduce ? 0 : 350); }
-  if (reduce) start(); else { addEventListener('load', function(){ setTimeout(start, 600); }); setTimeout(start, 2600); }
+  if (reduce) start(); else setTimeout(start, 1100);
   $$('.hero h1 .w').forEach(function(w, i){ w.firstElementChild.style.transitionDelay = (0.45 + i * 0.08) + 's'; });
 
   /* reveal */
