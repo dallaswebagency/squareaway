@@ -209,7 +209,8 @@ p{margin:0}
 .ab-tile{position:relative;overflow:hidden;padding:clamp(26px,3vw,40px);display:flex;flex-direction:column;justify-content:space-between;min-height:232px}
 .ab-exp{background:var(--signal);color:var(--ink)}
 .ab-exp b{font-size:clamp(56px,6vw,88px);line-height:.9;font-weight:800;font-variation-settings:"wdth" 112;letter-spacing:-.04em}
-.ab-exp span{font-size:17px;font-weight:700;max-width:14em}
+.ab-exp>span{font-size:17px;font-weight:700;max-width:14em}
+.ab-exp b .count{font:inherit}
 .ab-year{background:var(--night);color:#fff}
 .ab-year::before{content:"";position:absolute;inset:0;background:url("https://images.unsplash.com/photo-1770909747291-811d0f1de7ef?auto=format&fit=crop&w=900&q=70") center/cover;opacity:.28;transition:opacity .5s,transform 1.2s var(--ease)}
 .ab-year:hover::before{opacity:.4;transform:scale(1.06)}
@@ -517,7 +518,7 @@ p{margin:0}
         </div>
       </div>
       <div class="about-board">
-        <figure class="ab-photo rv" style="margin:0"><img class="para" data-speed="-0.05" src="https://squareaway.ltd/wp-content/uploads/2025/03/about-us-2.jpg" alt="A Square Away consultant presenting to a client" loading="lazy"><figcaption>Square Away, United Kingdom</figcaption></figure>
+        <figure class="ab-photo rv" style="margin:0"><img class="para" data-speed="-0.05" src="https://squareaway.ltd/wp-content/uploads/2025/03/about-us-2.jpg" alt="A Square Away consultant presenting to a client" loading="lazy"></figure>
         <div class="ab-tile ab-exp rv rv-d1"><b><span class="count" data-to="50">50</span>+</b><span>years of combined experience delivering excellence</span></div>
         <div class="ab-tile ab-year rv rv-d2"><span class="yr">Founded in 2024</span><div class="who"><div><b>David</b><small>Co-founder</small></div><div><b>Richard</b><small>Co-founder</small></div></div></div>
       </div>
