@@ -102,10 +102,7 @@ p{margin:0}
 .stops li.done{color:#fff}
 .stops li.done i{background:var(--signal);border-color:var(--signal)}
 .stops li.done i::after{opacity:1}
-.scroll-cue{position:absolute;left:50%;bottom:18px;z-index:3;width:24px;height:38px;margin-left:-12px;border:2px solid rgba(255,255,255,.6);border-radius:14px}
-.scroll-cue::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;background:#fff;border-radius:2px;animation:cue 1.8s infinite}
-@keyframes cue{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
-@media (max-width:980px){.hero-grid{grid-template-columns:1fr}.tracker{max-width:460px}.scroll-cue{display:none}}
+@media (max-width:980px){.hero-grid{grid-template-columns:1fr}.tracker{max-width:460px}}
 
 /* counters */
 .stats{padding:clamp(72px,8vw,112px) 0 0}
@@ -408,7 +405,6 @@ p{margin:0}
         </aside>
       </div>
     </div>
-    <span class="scroll-cue" aria-hidden="true"></span>
   </section>
 
 
